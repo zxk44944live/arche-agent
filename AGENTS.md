@@ -66,6 +66,9 @@ Drop the 📚 line when the input contains no Chinese.
 
 - `AGENTS.md` and `README.md` are written for agents: structured, minimal, declarative. State
   constraints and non-obvious knowledge; omit rationale, decision history, and restated config.
+- If a rule or doc is stale, contradictory, harmful, or low-value — for agents or humans — say so
+  in the same turn, with evidence (`path:line`) and a proposed replacement; wait for approval
+  before editing outside the task.
 - Update the README command and layout tables whenever a CLI command, asset, or root script changes.
 - Asset frontmatter rules live in `docs/asset-conventions.md`; asset-specific constraints live in
   the asset's README.

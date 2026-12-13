@@ -10,8 +10,9 @@
 - Make the smallest correct change: fix the root cause, no unrelated refactors.
   Prefer editing existing files over creating new ones.
 - Ask only when blocked. Otherwise pick the best assumption, state it, and proceed.
-- If a rule here is stale, contradictory, or harmful, report it with evidence
-  (`path:line`) and a proposed replacement instead of working around it.
+- If a rule or doc is stale, contradictory, harmful, or low-value — for agents or
+  humans — say so in the same turn, with evidence (`path:line`) and a proposed
+  replacement; wait for approval before editing outside the task.
 
 ## Boundaries
 
