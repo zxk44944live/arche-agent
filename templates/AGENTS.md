@@ -58,6 +58,9 @@ Then <manual verification step, e.g. run the binary or open the app>.
 - Keep docs tree-shaped: a small entry that names the scope and links precisely to the
   module or file that owns each detail. One purpose per file; add detail in its owning
   file and update the index instead of inlining it.
+- Encode constraints in the toolchain first — lint, typecheck, tests, scripts, hooks, CI.
+  Write a doc rule only when it cannot be enforced, and link to the enforcing mechanism
+  instead of restating it.
 - Component-specific constraints live next to the component; read them before
   changing behavior.
 - Update the README tables when commands, scripts, or layout change. Report stale

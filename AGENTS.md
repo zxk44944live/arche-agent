@@ -74,6 +74,9 @@ Drop the 📚 line when the input contains no Chinese.
 - Keep docs tree-shaped: a small entry that names the scope and links precisely to the module or
   file that owns each detail. One purpose per file; add detail in its owning file and update the
   index instead of inlining it.
+- Encode constraints in the toolchain first — lint, typecheck, tests, scripts, hooks, CI. Write a
+  doc rule only when it cannot be enforced, and link to the enforcing mechanism instead of
+  restating it.
 - If a rule or doc is stale, contradictory, harmful, or low-value — for agents or humans — say so
   in the same turn, with evidence (`path:line`) and a proposed replacement; wait for approval
   before editing outside the task.
