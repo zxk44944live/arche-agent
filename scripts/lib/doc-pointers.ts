@@ -18,7 +18,7 @@ export interface DocPointerReport {
 }
 
 const SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/
-const UNSAFE = /[\s<>*?{}\[\]|`]/
+const UNSAFE = /[\s<>*?{}[\]|`]/
 
 export function normalizeDocTarget(raw: string): string | null {
   let target = raw.trim()
