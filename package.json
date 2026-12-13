@@ -4,12 +4,16 @@
   "description": "Print ready-to-use assets for AI agents: AGENTS.md templates, skills, subagents, hooks, and MCP servers.",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zxk44944live/arche-agent.git"
+  },
   "packageManager": "pnpm@11.21.0",
   "engines": {
     "node": ">=22"
   },
   "bin": {
-    "arche-agent": "./dist/cli.js"
+    "arche-agent": "dist/cli.js"
   },
   "files": [
     "dist",
