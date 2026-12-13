@@ -18,7 +18,8 @@ pnpm, TypeScript ESM, tsup build.
 - `tests/doc-pointers.test.ts` — doc pointer extraction and resolution.
 - `tests/package.test.ts` — runtime dependency guard.
 - `dist/cli.js` — tsup output; published and never committed.
-- `.githooks/pre-commit` — runs `pnpm docs:check`; enable with `pnpm hooks:install`.
+- `.githooks/pre-commit` — runs `pnpm check`; enable with `pnpm hooks:install`.
+- `.github/workflows/ci.yml` — checks and builds every pull request and non-`main` push.
 - `.github/workflows/release.yml` — release on push to `main`: check, build, version-gated npm
   publish via trusted publishing (OIDC), GitHub release tagged `v<version>`.
 

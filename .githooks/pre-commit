@@ -1,2 +1,2 @@
 #!/bin/sh
-exec pnpm -s docs:check
+exec pnpm -s check
