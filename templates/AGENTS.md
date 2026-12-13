@@ -30,6 +30,9 @@
 - <constraint that breaks something when violated>.
 - <dependency or import convention>.
 - Formatting is `<format command>`; don't hand-format.
+- CLI tools: make `--help` enough to run the tool without a human — usage, flags, exit
+  codes, and an example; no prompts, pagers, color, or TTY assumptions.
+- Keep stdout for results and stderr for diagnostics; offer `--json` for structured output.
 
 ## Gate
 

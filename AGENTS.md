@@ -24,6 +24,8 @@ pnpm, TypeScript ESM, tsup build.
 ## Rules
 
 - CLI writes asset content only to stdout; diagnostics go to stderr; it never writes files.
+- Treat `--help`, exit codes, and `--json` as the agent interface: document every command,
+  flag, and exit status; no prompts, pagers, color, or TTY assumptions.
 - No runtime dependencies; use `node:` stdlib only. The generated MCP server's dependencies
   (`@modelcontextprotocol/sdk`, `zod`) stay in devDependencies for testing this repo.
 - Every new asset needs: a manifest entry in `src/assets.ts`, its directory in the `files` field of

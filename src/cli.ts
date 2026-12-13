@@ -5,6 +5,7 @@ import { isValidName } from './names'
 const USAGE = `arche-agent — print ready-to-use assets for AI agents (stdout)
 
 Usage:
+  arche-agent --help
   arche-agent list [--json]
   arche-agent agents-md [--project <name>]
   arche-agent skill <name>
@@ -19,7 +20,9 @@ Examples:
   npx @amgi/agent skill release-notes > skills/release-notes/SKILL.md
   npx @amgi/agent mcp my-tools > src/mcp-server.ts
 
-Content goes to stdout and diagnostics go to stderr. Names must be kebab-case.`
+Content goes to stdout and diagnostics go to stderr. Names must be kebab-case.
+
+Exit codes: 0 success, 1 usage or runtime error.`
 
 type NamedType = 'skill' | 'agent' | 'mcp' | 'mcp-config'
 type FixedType = 'command' | 'hook'
