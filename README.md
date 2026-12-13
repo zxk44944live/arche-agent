@@ -12,6 +12,7 @@ npx @amgi/agent list
 
 ```sh
 npx @amgi/agent --help
+npx @amgi/agent --version
 npx @amgi/agent list [--json]
 npx @amgi/agent agents-md [--project my-app]
 npx @amgi/agent skill release-notes
@@ -49,6 +50,7 @@ Notes on the generated content:
 | Command             | Prints                                                    |
 | ------------------- | --------------------------------------------------------- |
 | `--help`            | Usage, commands, examples, and exit codes                 |
+| `--version`         | Package version                                           |
 | `list`              | Available assets; `--json` for machine-readable output    |
 | `agents-md`         | AGENTS.md template; `--project` fills the project name    |
 | `skill <name>`      | `SKILL.md` skeleton                                       |

@@ -1,19 +1,27 @@
 #!/usr/bin/env node
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { ASSETS, type AssetType, getAsset, readAssetSource, renderAsset } from './assets'
 import { isValidName } from './names'
 
 const USAGE = `arche-agent — print ready-to-use assets for AI agents (stdout)
 
 Usage:
-  arche-agent --help
-  arche-agent list [--json]
-  arche-agent agents-md [--project <name>]
-  arche-agent skill <name>
-  arche-agent agent <name>
-  arche-agent command
-  arche-agent hook
-  arche-agent mcp <name>
-  arche-agent mcp-config <name>
+  arche-agent <command> [options]
+  arche-agent --help | -h | help
+  arche-agent --version
+
+Commands:
+  list [--json]            Available assets; --json for machine-readable output
+                           Shape: { assets: [{ type, name, description, path }] }
+  agents-md [--project <name>]
+                           Starter AGENTS.md; --project fills the project name
+  skill <name>             SKILL.md skeleton
+  agent <name>             Subagent definition skeleton
+  command                  Slash-command prompt template
+  hook                     Portable pre-tool-use guard script
+  mcp <name>               TypeScript stdio MCP server source
+  mcp-config <name>        MCP client config for the generated server
 
 Examples:
   npx @amgi/agent agents-md --project my-app > AGENTS.md
@@ -23,6 +31,8 @@ Examples:
 Content goes to stdout and diagnostics go to stderr. Names must be kebab-case.
 
 Exit codes: 0 success, 1 usage or runtime error.`
+
+const MANIFEST = fileURLToPath(new URL('../package.json', import.meta.url))
 
 type NamedType = 'skill' | 'agent' | 'mcp' | 'mcp-config'
 type FixedType = 'command' | 'hook'
@@ -105,6 +115,12 @@ async function printList(args: readonly string[]): Promise<number> {
   return 0
 }
 
+async function printVersion(): Promise<number> {
+  const manifest = JSON.parse(await readFile(MANIFEST, 'utf8')) as { version: string }
+  process.stdout.write(`${manifest.version}\n`)
+  return 0
+}
+
 async function run(argv: readonly string[]): Promise<number> {
   const [command, ...rest] = argv
 
@@ -115,6 +131,8 @@ async function run(argv: readonly string[]): Promise<number> {
     case '-h':
       process.stdout.write(`${USAGE}\n`)
       return 0
+    case '--version':
+      return printVersion()
     case 'list':
       return printList(rest)
     case 'agents-md':
