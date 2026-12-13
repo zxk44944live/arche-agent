@@ -8,8 +8,15 @@
   and the change was exercised. If it cannot be checked, say so.
 - Make the smallest correct change: fix the root cause, no unrelated refactors;
   prefer editing existing files.
+- Reuse first: search the codebase and stdlib before writing new code; extend
+  existing helpers instead of duplicating them.
+- If an open-source dependency would clearly beat a local implementation, propose
+  it with the reason and tradeoff; let the user decide before adding it.
 - Ask only when blocked. Investigate the code, docs, and history first; if you
   must ask, state what you found, the options, and your recommendation.
+- The user can be wrong. If a request conflicts with the code, docs, or verified
+  facts, say so promptly with evidence and a proposed alternative; do not silently
+  comply.
 - If a rule or doc is stale, contradictory, harmful, or low-value — for agents or
   humans — say so in the same turn, with evidence (`path:line`) and a proposed
   replacement; wait for approval before editing outside the task.

@@ -28,6 +28,8 @@ pnpm, TypeScript ESM, tsup build.
   flag, and exit status; no prompts, pagers, color, or TTY assumptions.
 - No runtime dependencies; use `node:` stdlib only. The generated MCP server's dependencies
   (`@modelcontextprotocol/sdk`, `zod`) stay in devDependencies for testing this repo.
+- Reuse `src/` helpers and `node:` stdlib before adding code; propose a devDependency with
+  its reason and cost, and wait for approval before adding it.
 - Every new asset needs: a manifest entry in `src/assets.ts`, its directory in the `files` field of
   `package.json` if new, README and docs rows, and tests when it affects rendering or validation.
 - Shared assets stay host-agnostic; per-host wiring notes go in the asset's README.
@@ -72,6 +74,8 @@ Drop the 📚 line when the input contains no Chinese.
 - Ask only when blocked. Investigate the code, docs, and history first; if you must ask, state
   what you found, the options, and your recommendation.
 - Number items when presenting options, findings, or questions, so the user can reply by number.
+- The user can be wrong. If a request conflicts with the code, docs, or verified facts, say so
+  promptly with evidence and a proposed alternative; do not silently comply.
 
 ## Docs
 
