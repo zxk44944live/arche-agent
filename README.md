@@ -70,7 +70,8 @@ Notes on the generated content:
 | `mcp/servers/<name>/`    | TypeScript MCP servers                                  |
 | `mcp/configs/*.json`     | MCP client config templates                             |
 | `templates/AGENTS.md`    | Starter AGENTS.md for other repos                       |
-| `scripts/`               | Dev validator for asset frontmatter and naming          |
+| `.githooks/`             | Pre-commit hook running the doc pointer check           |
+| `scripts/`               | Dev validators for assets and doc pointers              |
 | `tests/`                 | Vitest coverage for the manifest and validation rules   |
 | `docs/`                  | Asset conventions                                       |
 
@@ -78,10 +79,12 @@ Notes on the generated content:
 
 ```sh
 pnpm install
-pnpm check                         # typecheck -> lint -> tests -> asset validation
+pnpm check                         # typecheck -> lint -> tests -> asset + doc validation
 pnpm build                         # tsup -> dist/cli.js
 node dist/cli.js list              # exercise the built CLI
 pnpm mcp:example                   # run the MCP server source in this repo
+pnpm hooks:install                 # enable .githooks (pre-commit doc pointer check)
+pnpm docs:check                    # verify doc links and paths resolve
 ```
 
 ## Design

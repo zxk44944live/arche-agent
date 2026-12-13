@@ -42,13 +42,15 @@
     "build": "tsup",
     "prepublishOnly": "pnpm check && pnpm build",
     "validate": "tsx scripts/validate-assets.ts",
+    "docs:check": "tsx scripts/check-doc-pointers.ts",
+    "hooks:install": "git config core.hooksPath .githooks",
     "mcp:example": "tsx mcp/servers/example-echo/src/index.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm validate"
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm validate && pnpm docs:check"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

@@ -12,9 +12,12 @@ pnpm, TypeScript ESM, tsup build.
 - `skills/`, `agents/`, `commands/`, `hooks/`, `mcp/`, `templates/` — shipped assets and the CLI's
   data source; paths are resolved from the package root at runtime.
 - `scripts/validate-assets.ts` — dev validator for frontmatter, naming, and MCP config shape.
+- `scripts/check-doc-pointers.ts` — dev check for markdown links and paths that do not resolve.
 - `tests/assets.test.ts` — manifest integrity and render substitution.
 - `tests/validation.test.ts` — validation rules.
+- `tests/doc-pointers.test.ts` — doc pointer extraction and resolution.
 - `dist/cli.js` — tsup output; published and never committed.
+- `.githooks/pre-commit` — runs `pnpm docs:check`; enable with `pnpm hooks:install`.
 - `.github/workflows/release.yml` — release on push to `main`: check, build, version-gated npm
   publish via trusted publishing (OIDC), GitHub release tagged `v<version>`.
 
@@ -30,6 +33,8 @@ pnpm, TypeScript ESM, tsup build.
   model is unavoidable.
 - Frontmatter is the single-line `key: value` subset parsed by `scripts/lib/frontmatter.ts`; do not
   use folded, nested, or multi-line values.
+- Relative links and path references in tracked markdown must resolve to an existing or generated
+  file; `pnpm docs:check` runs in `pnpm check` and the pre-commit hook.
 - `dist/` is generated: never edit, stage, or commit. `pnpm-lock.yaml` is committed but never
   hand-edited. Formatting is `pnpm format`; don't hand-format.
 - Releases are version-gated: bump `version` in `package.json` in the PR. The workflow skips the
@@ -41,7 +46,7 @@ pnpm, TypeScript ESM, tsup build.
 ## Gate
 
 ```sh
-pnpm check                     # tsc --noEmit -> biome -> vitest -> pnpm validate
+pnpm check                     # tsc --noEmit -> biome -> vitest -> pnpm validate -> docs
 pnpm build                     # tsup -> dist/cli.js
 node dist/cli.js list          # exercise the built CLI
 ```
@@ -66,6 +71,9 @@ Drop the 📚 line when the input contains no Chinese.
 
 - `AGENTS.md` and `README.md` are written for agents: structured, minimal, declarative. State
   constraints and non-obvious knowledge; omit rationale, decision history, and restated config.
+- Keep docs tree-shaped: a small entry that names the scope and links precisely to the module or
+  file that owns each detail. One purpose per file; add detail in its owning file and update the
+  index instead of inlining it.
 - If a rule or doc is stale, contradictory, harmful, or low-value — for agents or humans — say so
   in the same turn, with evidence (`path:line`) and a proposed replacement; wait for approval
   before editing outside the task.
