@@ -67,6 +67,10 @@ then answer entirely in English:
 
 Drop the 📚 line when the input contains no Chinese.
 
+- Ask only when blocked. Investigate the code, docs, and history first; if you must ask, state
+  what you found, the options, and your recommendation.
+- Number items when presenting options, findings, or questions, so the user can reply by number.
+
 ## Docs
 
 - `AGENTS.md` and `README.md` are written for agents: structured, minimal, declarative. State
