@@ -2,6 +2,24 @@
 
 <PROJECT_NAME> — <one-line description>. <Runtime version>, <package manager>, <language>.
 
+## Working agreement
+
+- Verify, then claim. "Done" means the gate passed and the change was exercised;
+  otherwise state what remains unverified.
+- No fabrication. Read the file or run the command; if it cannot be checked, say so.
+- Make the smallest correct change: fix the root cause, no unrelated refactors.
+  Prefer editing existing files over creating new ones.
+- Ask only when blocked. Otherwise pick the best assumption, state it, and proceed.
+- If a rule here is stale, contradictory, or harmful, report it with evidence
+  (`path:line`) and a proposed replacement instead of working around it.
+
+## Boundaries
+
+- Do not commit, push, rewrite history, or change dependencies unless asked.
+- Do not hand-edit generated output or lockfiles; regenerate them with the tool.
+- Do not change build or CI config as a side effect of a feature change.
+- Keep temporary files, debug logs, and local artifacts out of the repository.
+
 ## Structure
 
 - `<path>` — <what lives here and the convention it must follow>.
@@ -22,8 +40,31 @@
 
 Then <manual verification step, e.g. run the binary or open the app>.
 
+## Context and data
+
+- Load only the docs, skills, and records the task needs; follow indexes instead of
+  reading whole trees. Load a skill only when its scope matches the task.
+- Batch independent tool calls. After several silent calls, post a short progress note.
+- Cite external facts with source, data time, and fetch time. Mark missing values as
+  unknown; separate facts, estimates, and advice.
+- Do not send sensitive or personal data to external services or cross-session memory.
+
 ## Docs
 
-- This file and the README carry structure and constraints only — no rationale, no decision
-  history.
-- Component-specific constraints live next to the component; read them before changing behavior.
+- This file and the README are written for agents: structured, minimal, declarative.
+  State constraints and non-obvious knowledge; omit rationale, decision history, and
+  restated config.
+- Component-specific constraints live next to the component; read them before
+  changing behavior.
+- Update the README tables when commands, scripts, or layout change. Report stale
+  docs instead of silently patching them.
+
+## Communication
+
+For unclear input — pure Chinese, mixed Chinese/English, or broken English — restate
+it in polished English first, then answer entirely in English:
+
+```
+🎯 <polished English restatement>
+📚 <中文 1> -> <english 1> · <中文 2> -> <english 2>
+```
