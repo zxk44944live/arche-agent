@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "arche-example-echo": {
+      "command": "npx",
+      "args": ["-y", "tsx", "/absolute/path/to/arche-agent/mcp/servers/example-echo/src/index.ts"]
+    }
+  }
+}

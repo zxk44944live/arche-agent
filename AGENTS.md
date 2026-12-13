@@ -1,0 +1,71 @@
+# AGENTS.md
+
+`@amgi/agent` — a published CLI (`npx @amgi/agent`) that prints ready-to-use assets for AI agents
+to stdout: AGENTS.md templates, skills, subagents, commands, hooks, and MCP servers. Node >= 22,
+pnpm, TypeScript ESM, tsup build.
+
+## Structure
+
+- `src/cli.ts` — bin entry (`arche-agent`, shebang line 1); command dispatch only.
+- `src/assets.ts` — asset manifest: every shipped asset registered with type, name, path, token.
+- `src/names.ts` — shared kebab-case name rules; also used by the dev validator.
+- `skills/`, `agents/`, `commands/`, `hooks/`, `mcp/`, `templates/` — shipped assets and the CLI's
+  data source; paths are resolved from the package root at runtime.
+- `scripts/validate-assets.ts` — dev validator for frontmatter, naming, and MCP config shape.
+- `tests/assets.test.ts` — manifest integrity and render substitution.
+- `tests/validation.test.ts` — validation rules.
+- `dist/cli.js` — tsup output; published and never committed.
+- `.github/workflows/release.yml` — release on push to `main`: check, build, version-gated npm
+  publish via trusted publishing (OIDC), GitHub release tagged `v<version>`.
+
+## Rules
+
+- CLI writes asset content only to stdout; diagnostics go to stderr; it never writes files.
+- No runtime dependencies; use `node:` stdlib only. The generated MCP server's dependencies
+  (`@modelcontextprotocol/sdk`, `zod`) stay in devDependencies for testing this repo.
+- Every new asset needs: a manifest entry in `src/assets.ts`, its directory in the `files` field of
+  `package.json` if new, README and docs rows, and tests when it affects rendering or validation.
+- Shared assets stay host-agnostic; per-host wiring notes go in the asset's README.
+- No LLM-provider dependencies in code assets; use env-configured OpenAI-compatible endpoints when a
+  model is unavoidable.
+- Frontmatter is the single-line `key: value` subset parsed by `scripts/lib/frontmatter.ts`; do not
+  use folded, nested, or multi-line values.
+- `dist/` is generated: never edit, stage, or commit. `pnpm-lock.yaml` is committed but never
+  hand-edited. Formatting is `pnpm format`; don't hand-format.
+- Releases are version-gated: bump `version` in `package.json` in the PR. The workflow skips the
+  publish when that version is already on npm.
+- npm authentication is Trusted Publishing (OIDC). Never add npm tokens or `NPM_TOKEN` secrets to
+  this repo; the workflow relies on `id-token: write` and the trusted publisher configured on
+  npmjs.com.
+
+## Gate
+
+```sh
+pnpm check                     # tsc --noEmit -> biome -> vitest -> pnpm validate
+pnpm build                     # tsup -> dist/cli.js
+node dist/cli.js list          # exercise the built CLI
+```
+
+Then run the touched command against the built CLI and inspect stdout and stderr separately
+(`node dist/cli.js <command> > out.txt`). For the MCP server source, `pnpm mcp:example` plus a stdio
+handshake.
+
+## Communication
+
+For unclear input — pure Chinese, mixed Chinese/English, or broken English — reply in this shape,
+then answer entirely in English:
+
+```
+🎯 <polished English restatement>
+📚 <中文 1> -> <english 1> · <中文 2> -> <english 2>
+```
+
+Drop the 📚 line when the input contains no Chinese.
+
+## Docs
+
+- `AGENTS.md` and `README.md` carry structure and constraints only — no rationale, no decision
+  history, no restating a config file.
+- Update the README command and layout tables whenever a CLI command, asset, or root script changes.
+- Asset frontmatter rules live in `docs/asset-conventions.md`; asset-specific constraints live in
+  the asset's README.
