@@ -1,6 +1,6 @@
 {
   "name": "@amgi/agent",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Print ready-to-use assets for AI agents: AGENTS.md templates, skills, subagents, hooks, and MCP servers.",
   "license": "MIT",
   "type": "module",
