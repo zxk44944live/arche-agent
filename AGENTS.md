@@ -16,20 +16,41 @@ pnpm, TypeScript ESM, tsup build.
 - `tests/assets.test.ts` — manifest integrity and render substitution.
 - `tests/validation.test.ts` — validation rules.
 - `tests/doc-pointers.test.ts` — doc pointer extraction and resolution.
+- `tests/package.test.ts` — runtime dependency guard.
 - `dist/cli.js` — tsup output; published and never committed.
 - `.githooks/pre-commit` — runs `pnpm docs:check`; enable with `pnpm hooks:install`.
 - `.github/workflows/release.yml` — release on push to `main`: check, build, version-gated npm
   publish via trusted publishing (OIDC), GitHub release tagged `v<version>`.
+
+## Errors
+
+Encode a constraint in the toolchain before writing it as prose — lint, typecheck, tests, scripts,
+hooks, CI. A doc rule is the fallback for what cannot be mechanised, and it links to the mechanism
+instead of restating it.
+
+A fix ships the artifact that would have caught the bug: a test, an assertion, a validator rule, or a
+type. The artifact must fail on the old behaviour and pass on the new one; if the old failure cannot
+be reproduced, name the case it covers and state that it is unproven. The same mistake twice means
+the artifact sat one layer too late — move it earlier (test, then hook, then lint or type, then
+unrepresentable) instead of adding a second test for one shape.
 
 ## Rules
 
 - CLI writes asset content only to stdout; diagnostics go to stderr; it never writes files.
 - Treat `--help`, exit codes, and `--json` as the agent interface: document every command,
   flag, and exit status; no prompts, pagers, color, or TTY assumptions.
-- No runtime dependencies; use `node:` stdlib only. The generated MCP server's dependencies
-  (`@modelcontextprotocol/sdk`, `zod`) stay in devDependencies for testing this repo.
+- No runtime dependencies; use `node:` stdlib only, and keep `dependencies` out of `package.json`.
+  The generated MCP server's dependencies (`@modelcontextprotocol/sdk`, `zod`) stay in
+  devDependencies for testing this repo; `tests/package.test.ts` fails once a runtime dependency
+  appears.
 - Reuse `src/` helpers and `node:` stdlib before adding code; propose a devDependency with
   its reason and cost, and wait for approval before adding it.
+- Performance is a design input, not a later phase: the shape chosen when the code is written —
+  algorithm, data structure, query count, allocation — is what keeps it fast for years. `review`
+  only: no gate can see a design that was never considered.
+- Assume this code runs for 20 years: readable beats clever. Names say what they mean, functions
+  stay small, and the next reader can change the code without archaeology. `review` only: the cost
+  surfaces years later.
 - Every new asset needs: a manifest entry in `src/assets.ts`, its directory in the `files` field of
   `package.json` if new, README and docs rows, and tests when it affects rendering or validation.
 - Shared assets stay host-agnostic; per-host wiring notes go in the asset's README.
@@ -57,7 +78,8 @@ node dist/cli.js list          # exercise the built CLI
 
 Then run the touched command against the built CLI and inspect stdout and stderr separately
 (`node dist/cli.js <command> > out.txt`). For the MCP server source, `pnpm mcp:example` plus a stdio
-handshake.
+handshake. Report the command, its exit code, and the line of output that proves the change; a gate
+you did not run is not evidence.
 
 ## Communication
 
@@ -84,9 +106,6 @@ Drop the 📚 line when the input contains no Chinese.
 - Keep docs tree-shaped: a small entry that names the scope and links precisely to the module or
   file that owns each detail. One purpose per file; add detail in its owning file and update the
   index instead of inlining it.
-- Encode constraints in the toolchain first — lint, typecheck, tests, scripts, hooks, CI. Write a
-  doc rule only when it cannot be enforced, and link to the enforcing mechanism instead of
-  restating it.
 - If a rule or doc is stale, contradictory, harmful, or low-value — for agents or humans — say so
   in the same turn, with evidence (`path:line`) and a proposed replacement; wait for approval
   before editing outside the task.
