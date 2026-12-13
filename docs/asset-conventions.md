@@ -39,6 +39,12 @@ If you need YAML outside this subset, extend `scripts/lib/frontmatter.ts` and ad
 | Commands    | `description`           | File name identifies the command                                   |
 | MCP configs | none                    | JSON with a non-empty `mcpServers` object; each entry needs a `command` string, optional `args` string array and `env` object |
 
+## Template
+
+`templates/AGENTS.md` is the file other repos start from, so it carries the rule-shaping convention:
+every rule names an enforcement point, or it is tagged `review`. When adding a rule there, add the
+mechanism that keeps it, or label it honestly as unenforced.
+
 ## Manifest
 
 Every shipped asset is registered in `src/assets.ts`:
